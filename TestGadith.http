@@ -1,0 +1,33 @@
+@TestGadith_HostAddress = http://localhost:5200
+
+### יצירת פרויקט חדש
+POST {{TestGadith_HostAddress}}/projects
+Content-Type: application/json
+
+{
+  "processName": "תהליך אישור מסמכים",
+  "processDescription": "תהליך לאישור מסמכים בין משתמש למשרד",
+  "stages": ["UserToOffice", "OfficeToUser"]
+}
+
+### קבלת כל הפרויקטים
+GET {{TestGadith_HostAddress}}/projects
+Accept: application/json
+
+### קבלת פרויקט לפי מזהה (החלף את ה-ID)
+GET {{TestGadith_HostAddress}}/projects/YOUR_PROJECT_ID
+Accept: application/json
+
+### עדכון פרויקט (החלף את ה-ID)
+PUT {{TestGadith_HostAddress}}/projects/YOUR_PROJECT_ID
+Content-Type: application/json
+
+{
+  "id": "YOUR_PROJECT_ID",
+  "processName": "תהליך אישור מסמכים - מעודכן",
+  "processDescription": "תהליך מעודכן לאישור מסמכים",
+  "stages": ["UserToOffice", "OfficeProcessing", "OfficeToUser"]
+}
+
+### מחיקת פרויקט (החלף את ה-ID)
+DELETE {{TestGadith_HostAddress}}/projects/YOUR_PROJECT_ID
